@@ -115,7 +115,7 @@ export default function TimeSlotPicker({ date, selected, onSelect }: Props) {
                     className={clsx(
                       "text-xs font-semibold",
                       isFull ? "text-red-400" :
-                      spots === 1 ? "text-amber-500" :
+                      spots === 1 ? (isSelected ? "text-white" : "text-coral-600") :
                       isSelected ? "text-coral-100" : "text-stone-400"
                     )}
                   >

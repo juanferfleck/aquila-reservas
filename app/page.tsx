@@ -19,12 +19,6 @@ export default function Home() {
       {/* ── Hero ── */}
       <section className="hero-bg relative overflow-hidden flex-1 lg:flex lg:items-center">
 
-        {/* Blob 1 — azul */}
-        <div className="absolute -top-20 -left-20 w-72 h-72 lg:w-[28rem] lg:h-[28rem] rounded-full bg-aquila-200/40 blur-3xl animate-blob pointer-events-none" />
-        {/* Blob 2 — coral */}
-        <div className="absolute top-10 right-0 w-56 h-56 lg:w-96 lg:h-96 rounded-full bg-coral-200/30 blur-3xl animate-blob-slow pointer-events-none" style={{ animationDelay: "3s" }} />
-        {/* Blob 3 — azul oscuro */}
-        <div className="absolute bottom-0 left-1/3 w-40 h-40 lg:w-72 lg:h-72 rounded-full bg-aquila-300/20 blur-2xl animate-blob pointer-events-none" style={{ animationDelay: "5s" }} />
 
         {/* Mobile: una columna. Desktop: hero a la izquierda, reserva a la derecha */}
         <div className="relative z-10 mx-auto w-full max-w-md px-6 pt-12 md:max-w-2xl lg:max-w-6xl lg:px-10 lg:pt-16 lg:pb-20 lg:grid lg:grid-cols-2 lg:gap-14 lg:items-center">
@@ -46,7 +40,7 @@ export default function Home() {
 
             {/* Titular */}
             <div className="animate-slide-up flex flex-col gap-2" style={{ animationDelay: "100ms" }}>
-              <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-bold leading-tight text-aquila-900">
+              <h1 className="text-2xl sm:text-3xl lg:text-4xl xl:text-5xl font-black leading-tight text-aquila-900">
                 Tu clase de prueba{" "}
                 <span className="text-gradient">gratuita</span>
                 <br />de calistenia
