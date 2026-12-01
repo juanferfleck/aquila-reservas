@@ -41,7 +41,7 @@ POST /api/reservations
         │
         ├─ ¿Fecha bloqueada?          → 409 error
         ├─ ¿Turno ya pasó?            → 409 error
-        ├─ ¿Turno mañana < 12hs?      → 409 error
+        ├─ ¿Turno 7:00 < 12hs?        → 409 error
         ├─ ¿Email/tel. en attended?   → 409 bloqueado permanente
         ├─ ¿Email/tel. con confirmed? → 409 ya tiene turno
         ├─ ¿Cupo completo (≥3)?       → 409 sin cupo
@@ -73,7 +73,7 @@ PATCH /api/my-reservation
         │
         ├─ ¿Nueva fecha bloqueada?       → 409 error
         ├─ ¿Turno ya pasó?               → 409 error
-        ├─ ¿Turno mañana < 12hs?         → 409 error
+        ├─ ¿Turno 7:00 < 12hs?           → 409 error
         ├─ ¿Cupo completo (sin contar    → 409 sin cupo
         │    su propia reserva)?
         │
@@ -231,7 +231,7 @@ Admin en /admin
 ## Reglas de negocio
 
 - **Cupo máximo:** 3 personas por turno
-- **Anticipación mínima:** 12 horas para turnos de mañana (7:00, 8:00 y 10:30)
+- **Anticipación mínima:** 12 horas solo para el turno de las 7:00 (el de las 8:00 y el de las 10:30 no tienen bloqueo previo, desde 1/12/2026)
 - **Clase de prueba única:** bloqueado si ya tiene `attended`
 - **No asistió (`no_show`):** puede volver a reservar. Se reutiliza su misma fila (una sola por persona) y `no_show_count` guarda cuántas veces faltó. Solo lo ve el admin. La identidad es el **email**: la fila se reutiliza solo si coincide el email y además el primer nombre (sin tildes ni mayúsculas) o el teléfono (últimos 10 dígitos); si no, es otra persona y se crea una fila aparte. El WhatsApp nunca toma la fila de otra persona
 - **Zona horaria:** Argentina UTC-3, sin horario de verano

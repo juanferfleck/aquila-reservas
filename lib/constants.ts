@@ -10,8 +10,9 @@ const AFTERNOON_SLOTS = [
 
 export const ALL_SLOTS = [MORNING_SLOT_MWF, MORNING_SLOT_TTS, MORNING_SLOT_LATE, ...AFTERNOON_SLOTS];
 
-// Turnos de mañana: se reservan con al menos 12hs de anticipación
-export const MORNING_SLOT_IDS = [MORNING_SLOT_MWF, MORNING_SLOT_TTS, MORNING_SLOT_LATE].map((s) => s.id);
+// Turnos que se reservan con al menos 12hs de anticipación: solo el de las 7:00.
+// (Desde 1/12/2026 el de las 8:00 y el de las 10:30 ya no tienen bloqueo previo.)
+export const ADVANCE_NOTICE_SLOT_IDS = [MORNING_SLOT_MWF.id];
 
 // day: valor de date-fns getDay() → 0 domingo … 6 sábado
 export function getSlotsForDay(day: number) {
