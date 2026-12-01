@@ -20,7 +20,7 @@ type AvailabilityResponse = {
 };
 
 function getSlotsForDate(date: Date) {
-  return getSlotsForDay(getDay(date));
+  return getSlotsForDay(getDay(date), format(date, "yyyy-MM-dd"));
 }
 
 function slotUnavailableReason(date: Date, slotId: string): "past" | "too_soon" | null {

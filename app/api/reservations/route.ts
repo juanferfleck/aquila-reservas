@@ -101,7 +101,7 @@ export async function POST(request: NextRequest) {
     }
 
     // Verificar que el turno exista para ese día de la semana
-    const validSlotIds = getSlotsForDay(getDay(parseISO(date))).map((s) => s.id);
+    const validSlotIds = getSlotsForDay(getDay(parseISO(date)), date).map((s) => s.id);
     if (!validSlotIds.includes(time_slot)) {
       return errorResponse(
         "Ese horario no está disponible para el día elegido. Por favor elegí otro.",
