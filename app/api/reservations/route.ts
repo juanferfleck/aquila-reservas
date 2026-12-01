@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDay, parseISO } from "date-fns";
 import { getSupabase, getSupabaseAdmin } from "@/lib/supabase";
-import { MAX_PER_SLOT, MORNING_SLOT_IDS, getSlotsForDay } from "@/lib/constants";
+import { MAX_PER_SLOT, ADVANCE_NOTICE_SLOT_IDS, getSlotsForDay } from "@/lib/constants";
 import { sendConfirmation } from "@/lib/whatsapp";
 import { sendConfirmationEmail } from "@/lib/email";
 
@@ -109,7 +109,7 @@ export async function POST(request: NextRequest) {
       );
     }
 
-    // Verificar que el turno no haya pasado y la regla de 12hs para turnos de mañana
+    // Verificar que el turno no haya pasado y la regla de 12hs para el turno de las 7:00
     const slotDateTime = new Date(`${date}T${time_slot}:00-03:00`);
     const now = new Date();
 
@@ -117,11 +117,11 @@ export async function POST(request: NextRequest) {
       return errorResponse("Este turno ya pasó. Por favor elegí otro horario.", 409);
     }
 
-    if (MORNING_SLOT_IDS.includes(time_slot)) {
+    if (ADVANCE_NOTICE_SLOT_IDS.includes(time_slot)) {
       const hoursUntil = (slotDateTime.getTime() - now.getTime()) / (1000 * 60 * 60);
       if (hoursUntil < 12) {
         return errorResponse(
-          "Los turnos de mañana deben reservarse con al menos 12 horas de anticipación.",
+          "El turno de las 7:00 debe reservarse con al menos 12 horas de anticipación.",
           409
         );
       }

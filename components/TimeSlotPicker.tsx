@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import { format, getDay } from "date-fns";
 import { es } from "date-fns/locale";
-import { getSlotsForDay, MAX_PER_SLOT, MORNING_SLOT_IDS } from "@/lib/constants";
+import { getSlotsForDay, MAX_PER_SLOT, ADVANCE_NOTICE_SLOT_IDS } from "@/lib/constants";
 import clsx from "clsx";
 import { Clock, Users, Ban } from "lucide-react";
 
@@ -30,7 +30,7 @@ function slotUnavailableReason(date: Date, slotId: string): "past" | "too_soon" 
   );
   const now = new Date();
   if (slotDateTime <= now) return "past";
-  if (MORNING_SLOT_IDS.includes(slotId)) {
+  if (ADVANCE_NOTICE_SLOT_IDS.includes(slotId)) {
     const hoursUntil = (slotDateTime.getTime() - now.getTime()) / (1000 * 60 * 60);
     if (hoursUntil < 12) return "too_soon";
   }
