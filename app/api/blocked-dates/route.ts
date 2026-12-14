@@ -1,5 +1,5 @@
 import { NextRequest, NextResponse } from "next/server";
-import { getSupabase, getSupabaseAdmin } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 function isAdminAuthorized(request: NextRequest): boolean {
   const password = request.headers.get("x-admin-password");
@@ -10,7 +10,7 @@ function isAdminAuthorized(request: NextRequest): boolean {
 export async function GET() {
   try {
     const today = new Date().toISOString().split("T")[0];
-    const { data, error } = await getSupabase()
+    const { data, error } = await getSupabaseAdmin()
       .from("blocked_dates")
       .select("id, date, reason")
       .gte("date", today)

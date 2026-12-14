@@ -1,19 +1,12 @@
 import { createClient, SupabaseClient } from "@supabase/supabase-js";
 
-let _client: SupabaseClient | null = null;
 let _adminClient: SupabaseClient | null = null;
 
-export function getSupabase(): SupabaseClient {
-  if (!_client) {
-    const url = process.env.NEXT_PUBLIC_SUPABASE_URL;
-    const key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
-    if (!url || !key) throw new Error("Faltan variables de entorno de Supabase");
-    _client = createClient(url, key);
-  }
-  return _client;
-}
-
-// Cliente con service role para operaciones de admin (bypasea RLS)
+// ÚNICO cliente de Supabase de la app. Usa la service role (bypasea RLS), así que SOLO debe
+// usarse en rutas del servidor (app/api/**). La clave pública (anon) ya no se usa: la base no le
+// da ningún permiso sobre reservations ni blocked_dates (ver supabase-close-anon-access.sql),
+// porque reservations guarda nombre, email y WhatsApp de personas.
+// Cada ruta es responsable de devolver únicamente los campos que necesita.
 export function getSupabaseAdmin(): SupabaseClient {
   if (!_adminClient) {
     const url = process.env.NEXT_PUBLIC_SUPABASE_URL;

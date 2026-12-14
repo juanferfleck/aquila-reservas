@@ -1,11 +1,11 @@
 import { NextRequest, NextResponse } from "next/server";
 import { timingSafeEqual } from "crypto";
-import { getSupabase } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 
 // Lista mínima para los recordatorios de seguimiento de la clase de prueba.
 // Devuelve SOLO quienes asistieron y todavía no figuran como inscriptos, con los
-// datos justos para escribirles (sin email). Es de solo lectura: usa la clave
-// pública de Supabase, no la de administrador.
+// datos justos para escribirles (sin email). Es de solo lectura: solo hace SELECT y
+// únicamente de las columnas que necesita.
 // Se autentica con su propia clave (SEGUIMIENTO_SECRET), solo por el encabezado
 // Authorization: Bearer <clave>. No se acepta por la URL para que no quede en logs.
 
@@ -40,7 +40,7 @@ export async function GET(request: NextRequest) {
   const hoy = fechaArgentina();
   const desde = fechaArgentina(-dias);
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
   const { data, error } = await supabase
     .from("reservations")
     .select("name, whatsapp, date, time_slot, enrollment")

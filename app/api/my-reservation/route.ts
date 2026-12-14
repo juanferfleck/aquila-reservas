@@ -1,6 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getDay, parseISO } from "date-fns";
-import { getSupabase, getSupabaseAdmin } from "@/lib/supabase";
+import { getSupabaseAdmin } from "@/lib/supabase";
 import { MAX_PER_SLOT, ADVANCE_NOTICE_SLOT_IDS, getSlotsForDay } from "@/lib/constants";
 
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -17,7 +17,7 @@ export async function GET(request: NextRequest) {
     return err("Email inválido", 400);
   }
 
-  const supabase = getSupabase();
+  const supabase = getSupabaseAdmin();
   const today    = new Date().toISOString().split("T")[0];
 
   const { data } = await supabase
@@ -45,7 +45,7 @@ export async function PATCH(request: NextRequest) {
   }
 
   const cleanEmail = email.toLowerCase().trim();
-  const supabase   = getSupabase();
+  const supabase   = getSupabaseAdmin();
   const today      = new Date().toISOString().split("T")[0];
 
   // Buscar la reserva activa del usuario
