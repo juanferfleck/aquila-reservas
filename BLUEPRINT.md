@@ -233,6 +233,7 @@ Admin en /admin
 - **Cupo máximo:** 3 personas por turno
 - **Anticipación mínima:** 12 horas solo para el turno de las 7:00 (el de las 8:00 y el de las 10:30 no tienen bloqueo previo, desde 1/12/2026)
 - **Fechas solo a la mañana:** el jueves 24 y el jueves 31 de diciembre de 2026 no se ofrecen ni se aceptan los turnos de las 18:00 y 19:00 (lista `MORNING_ONLY_DATES` en `lib/constants.ts`). Un día entero sin clases (como el viernes 25/12) se bloquea desde el panel de administración, en fechas bloqueadas.
+- **Turnos cerrados por día de la semana:** desde el 17/12/2026 los martes y jueves **no se ofrecen ni se aceptan** reservas de clase de prueba a las 19:00, porque ese horario ya está saturado de alumnos (tabla `TRIAL_CLOSED_SLOTS_BY_WEEKDAY` en `lib/constants.ts`; para reabrirlo, sacar el `"19:00"` de esa tabla). El turno sigue en `ALL_SLOTS`, así las reservas que ya existían en ese horario se siguen mostrando bien en el panel, los mails y los WhatsApp.
 - **Clase de prueba única:** bloqueado si ya tiene `attended`
 - **No asistió (`no_show`):** puede volver a reservar. Se reutiliza su misma fila (una sola por persona) y `no_show_count` guarda cuántas veces faltó. Solo lo ve el admin. La identidad es el **email**: la fila se reutiliza solo si coincide el email y además el primer nombre (sin tildes ni mayúsculas) o el teléfono (últimos 10 dígitos); si no, es otra persona y se crea una fila aparte. El WhatsApp nunca toma la fila de otra persona
 - **Zona horaria:** Argentina UTC-3, sin horario de verano
