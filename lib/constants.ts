@@ -18,6 +18,15 @@ export const ADVANCE_NOTICE_SLOT_IDS = [MORNING_SLOT_MWF.id];
 // Diciembre 2026: jueves 24 y jueves 31 (dicho por JuanFer el 1/12/2026).
 export const MORNING_ONLY_DATES = ["2026-12-24", "2026-12-31"];
 
+// Turnos que NO se ofrecen para la clase de prueba en ciertos días de la semana
+// (0 domingo … 6 sábado) porque ese horario ya está saturado de alumnos.
+// Martes y jueves a las 19:00: pedido de JuanFer el 17/12/2026.
+// El turno sigue en ALL_SLOTS, así las reservas que ya existen se siguen mostrando bien.
+const TRIAL_CLOSED_SLOTS_BY_WEEKDAY: Record<number, string[]> = {
+  2: ["19:00"],
+  4: ["19:00"],
+};
+
 function slotsForWeekday(day: number) {
   if (day === 1) return [MORNING_SLOT_MWF, MORNING_SLOT_LATE, ...AFTERNOON_SLOTS];
   if (day === 3 || day === 5) return [MORNING_SLOT_MWF, ...AFTERNOON_SLOTS];
@@ -29,7 +38,8 @@ function slotsForWeekday(day: number) {
 // day: valor de date-fns getDay() → 0 domingo … 6 sábado
 // dateStr (AAAA-MM-DD, opcional): si es una fecha de MORNING_ONLY_DATES se quitan los turnos de la tarde
 export function getSlotsForDay(day: number, dateStr?: string) {
-  const slots = slotsForWeekday(day);
+  const closed = TRIAL_CLOSED_SLOTS_BY_WEEKDAY[day] ?? [];
+  const slots = slotsForWeekday(day).filter((s) => !closed.includes(s.id));
   if (dateStr && MORNING_ONLY_DATES.includes(dateStr)) {
     return slots.filter((s) => !AFTERNOON_SLOTS.some((a) => a.id === s.id));
   }
